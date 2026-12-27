@@ -1,0 +1,121 @@
+[
+  {
+    "title": "Garlic Butter Pasta",
+    "author": "Yug",
+    "ingredients": [
+      {
+        "name": "pasta",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Boil pasta in salted water.",
+      "Melt butter, fry garlic gently.",
+      "Toss pasta through, top with parmesan."
+    ],
+    "servings": 2,
+    "minutes": 20,
+    "difficulty": "easy",
+    "tags": [
+      "italian",
+      "quick",
+      "vegetarian"
+    ],
+    "ratings": [
+      5,
+      4
+    ],
+    "favourites": 2
+  },
+  {
+    "title": "Masala Oats",
+    "author": "Asha",
+    "ingredients": [
+      {
+        "name": "oats",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": ""
+      },
+      {
+        "name": "tomato",
+        "quantity": 2,
+        "unit": ""
+      },
+      {
+        "name": "garam masala",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Saute onion and tomato.",
+      "Add oats and water, simmer 5 minutes."
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "difficulty": "easy",
+    "tags": [
+      "breakfast",
+      "quick"
+    ],
+    "ratings": [],
+    "favourites": 0
+  },
+  {
+    "title": "Slow Chickpea Curry",
+    "author": "Yug",
+    "ingredients": [
+      {
+        "name": "chickpeas",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "coconut milk",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "curry powder",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Simmer everything 35 minutes.",
+      "Serve over rice."
+    ],
+    "servings": 4,
+    "minutes": 45,
+    "difficulty": "medium",
+    "tags": [
+      "dinner",
+      "vegan"
+    ],
+    "ratings": [
+      5
+    ],
+    "favourites": 1
+  }
+]
