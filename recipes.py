@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 DIFFICULTIES = ("easy", "medium", "hard")
@@ -34,7 +34,7 @@ class Ingredient:
         if self.quantity <= 0:
             raise ValueError("ingredient quantity must be positive")
 
-    def scaled(self, factor: float) -> "Ingredient":
+    def scaled(self, factor: float) -> Ingredient:
         return Ingredient(self.name, round(self.quantity * factor, 3), self.unit)
 
     def __str__(self) -> str:
@@ -96,7 +96,7 @@ class Recipe:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Recipe":
+    def from_dict(cls, data: dict) -> Recipe:
         data = dict(data)
         data["ingredients"] = [Ingredient(**i) for i in data["ingredients"]]
         return cls(**data)
@@ -170,7 +170,7 @@ class RecipeBook:
             [r.to_dict() for r in self._recipes.values()], indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "RecipeBook":
+    def load(cls, path: str | Path) -> RecipeBook:
         book = cls()
         for item in json.loads(Path(path).read_text(encoding="utf-8")):
             book.publish(Recipe.from_dict(item))
