@@ -40,6 +40,19 @@ class TestRecipes(unittest.TestCase):
             loaded = RecipeBook.load(p)
             self.assertEqual(len(loaded), 3)
             self.assertEqual(loaded.get("garlic-butter-pasta").average_rating, 4.5)
+    def test_shopping_list_aggregates_and_scales(self):
+        items = {str(i) for i in demo().shopping_list(
+            [("garlic-butter-pasta", 4), ("masala-oats", 1)])}
+        self.assertIn("400 g pasta", items)
+        self.assertIn("80 g oats", items)
+        b = RecipeBook()
+        b.publish(Recipe("A", "Y", [Ingredient("rice", 100, "g")], ["Cook."]))
+        b.publish(Recipe("B", "Y", [Ingredient("rice", 50, "g")], ["Cook."]))
+        self.assertEqual([str(i) for i in b.shopping_list([("a", 2), ("b", 2)])],
+                         ["150 g rice"])
+    def test_shopping_list_empty_and_unknown(self):
+        self.assertEqual(demo().shopping_list([]), [])
+        with self.assertRaises(KeyError): demo().shopping_list([("nope", 1)])
     def test_missing_recipe(self):
         with self.assertRaises(KeyError): RecipeBook().get("nope")
 

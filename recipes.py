@@ -152,6 +152,19 @@ class RecipeBook:
                         key=lambda r: (-(r.favourites + len(r.ratings) * 2), -r.average_rating, r.title))
         return ranked[:limit]
 
+    def shopping_list(self, plan: list[tuple[str, int]]) -> list[Ingredient]:
+        """Aggregate scaled ingredients across recipes in a meal plan.
+
+        plan is [(slug, servings), ...]; same ingredient+unit sums together.
+        """
+        totals: dict[tuple[str, str], float] = {}
+        for slug, servings in plan:
+            for ing in self.get(slug).scaled_ingredients(servings):
+                key = (ing.name, ing.unit)
+                totals[key] = round(totals.get(key, 0.0) + ing.quantity, 3)
+        return [Ingredient(name, qty, unit)
+                for (name, unit), qty in sorted(totals.items())]
+
     def save(self, path: str | Path) -> None:
         Path(path).write_text(json.dumps(
             [r.to_dict() for r in self._recipes.values()], indent=2), encoding="utf-8")
