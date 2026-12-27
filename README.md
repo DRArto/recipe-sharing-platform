@@ -11,6 +11,7 @@ reference repository; the project list was inspiration only.
 - Search by text, tag, ingredient, maximum minutes or difficulty
 - 1–5 star ratings, favourites, and a trending ranking
 - Scale ingredient quantities to a different number of servings
+- Aggregate a shopping list across recipes, scaled per recipe
 - Save/load the whole collection as JSON
 
 ## Run
